@@ -59,6 +59,10 @@ def validate(line: str) -> str:
         raise ValueError(f"entry is {len(line)} chars, over the 200-char limit")
     if "\n" in line or "\r" in line:
         raise ValueError("entry must be a single line")
+    if line != line.strip():
+        raise ValueError("entry must not have leading or trailing whitespace")
+    if any(ord(c) < 32 and c not in "\n\r\t" or ord(c) == 127 for c in line):
+        raise ValueError("entry must not contain control characters")
     if (line.startswith('"') and line.endswith('"')) or (
         line.startswith("'") and line.endswith("'")
     ):

@@ -20,6 +20,9 @@ CASES = {
     "markdown 2": "Rename Mars **'Golden Hour'** — the red planet's sunsets are blue.",
     "empty": "",
     "whitespace-only": "   ",
+    "leading-whitespace": " Rename Mars 'Golden Hour' — the red planet's sunsets are blue.",
+    "trailing-whitespace": "Rename Mars 'Golden Hour' — the red planet's sunsets are blue. ",
+    "control-char": "Rename Mars 'Golden Hour' — the red planet's sunsets are blue.\x07",
 }
 
 failures = []
